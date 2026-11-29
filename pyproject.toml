@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atlas-kb"
+version = "0.1.0"
+description = "本地知识库：Markdown/PDF 摄取，BM25 + 向量混合检索，CLI + 本地网页 + MCP"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ayano" }]
+keywords = ["knowledge-base", "search", "bm25", "embeddings", "mcp", "rag", "local-first"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Indexing",
+  "Topic :: Utilities",
+]
+dependencies = ["pypdf>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+atlas = "atlas.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["atlas"]
+
+[tool.hatch.build.targets.sdist]
+include = ["atlas", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/AAAAyano206/atlas"
+Repository = "https://github.com/AAAAyano206/atlas"
